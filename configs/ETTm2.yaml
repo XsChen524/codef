@@ -1,0 +1,34 @@
+experiment:
+  seeds: [2024, 2025, 2026]
+
+data:
+  path: data/ETTm2.csv
+  seq_len: 96
+  horizons: [96, 192, 336, 720]
+  split_protocol: ETTm
+
+model:
+  d_model: 128
+  time_kernel_size: 25
+  time_dropout: 0.2
+  time_encoder: mamba
+  mamba_layers: 1
+  mamba_d_state: 16
+  mamba_d_conv: 4
+  mamba_expand: 2
+  freq_hidden: 128
+  freq_dropout: 0.2
+  freq_sparsity: 0.2
+  channel_mixer_layers: 0
+  head_dropout: 0.2
+
+train:
+  epochs: 10
+  batch_size: 32
+  lr: 0.0001
+  weight_decay: 0.0002
+  grad_clip: 5.0
+  num_workers: 4
+  patience: 10
+  amp: true
+  lr_scheduler: halve
